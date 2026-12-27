@@ -40,7 +40,7 @@ También hay un `Dockerfile` por si algún día se quiere usar un hosting con Do
 ## Sprites
 
 ```bash
-pip install pillow numpy        # scipy es opcional (acelera el procesado)
+pip install pillow numpy scipy
 python scripts/process_sprites.py          # genera public/sprites_processed/
 python scripts/process_sprites.py --debug  # + hojas numeradas en public/sprites_processed/_debug/
 ```
@@ -50,7 +50,7 @@ Lee los originales de `sprites/` y sus subcarpetas (`herosprite/`, `boss/`, `ene
 `public/sprites_processed/`:
 
 - **Hojas de personajes**: quita el fondo (cuadriculado, blanco o paneles grises con rótulos como en
-  Ultron/Ladrones), detecta cada sprite y lo alinea por los pies en celdas de 64×64 (96×96 para jefes
+  Ultron/Ladrones), detecta cada sprite y lo alinea por los pies en celdas de 64×64 (48×48 tras el estilo común; 96→72 para jefes
   y Hulk/Hulk-Buster). Qué frames forman cada animación se define en `scripts/sprite_layout.json`
   (`walk_*`, `attack_*` y animaciones especiales como `charge`, `stunned`, `summon`). `_facing: "right"`
   indica que el dibujo lateral mira a la derecha: el juego lo voltea según el cursor.
@@ -60,6 +60,10 @@ Lee los originales de `sprites/` y sus subcarpetas (`herosprite/`, `boss/`, `ene
 - `manifest.json` describe todo lo anterior.
 
 Los personajes/jefes sin hoja se dibujan con figuras geométricas.
+
+**Estilo común:** al final, `scripts/unify_style.py` iguala todas las hojas (mismo tamaño de píxel,
+paleta compartida de 64 colores, luces parecidas y contorno oscuro) y borra restos del recorte.
+Un personaje nuevo pasa por el mismo filtro al ejecutar `python scripts/process_sprites.py`.
 
 ## Estructura de una run
 

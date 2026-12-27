@@ -7,7 +7,7 @@
   "sprites": {
     "ironman": {
       "file": "ironman.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -38,11 +38,13 @@
           "frames": 4
         }
       },
-      "source": "Ironman.jpg"
+      "source": "Ironman.jpg",
+      "big": false,
+      "styled": true
     },
     "hulkbuster": {
       "file": "hulkbuster.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -70,11 +72,13 @@
         }
       },
       "source": "Hulk-Buster.jpg",
-      "facing": "left"
+      "facing": "left",
+      "big": true,
+      "styled": true
     },
     "ghost-rider-blue": {
       "file": "ghost-rider-blue.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -106,14 +110,16 @@
         },
         "attack_left": {
           "row": 7,
-          "frames": 3
+          "frames": 2
         }
       },
-      "source": "Ghost-Rider-Blue.jpg"
+      "source": "Ghost-Rider-Blue.jpg",
+      "big": false,
+      "styled": true
     },
     "ghost-rider-normal": {
       "file": "ghost-rider-normal.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -145,14 +151,16 @@
         },
         "attack_left": {
           "row": 7,
-          "frames": 3
+          "frames": 2
         }
       },
-      "source": "Ghost-Rider-Blue.jpg"
+      "source": "Ghost-Rider-Blue.jpg",
+      "big": false,
+      "styled": true
     },
     "hulk": {
       "file": "hulk.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -179,11 +187,13 @@
           "frames": 3
         }
       },
-      "source": "Hulk.png"
+      "source": "Hulk.png",
+      "big": true,
+      "styled": true
     },
     "banner": {
       "file": "banner.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -214,11 +224,13 @@
           "frames": 2
         }
       },
-      "source": "Banner.jpg"
+      "source": "Banner.jpg",
+      "big": false,
+      "styled": true
     },
     "doctor-strange": {
       "file": "doctor-strange.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -245,11 +257,13 @@
           "frames": 8
         }
       },
-      "source": "Doctor-Strange.png"
+      "source": "Doctor-Strange.png",
+      "big": false,
+      "styled": true
     },
     "magneto": {
       "file": "magneto.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -276,11 +290,13 @@
           "frames": 3
         }
       },
-      "source": "Magneto.jpg"
+      "source": "Magneto.jpg",
+      "big": true,
+      "styled": true
     },
     "carnage": {
       "file": "carnage.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_right": {
           "row": 0,
@@ -316,11 +332,13 @@
         }
       },
       "source": "Carnage1.png, Carnage2.png",
-      "facing": "right"
+      "facing": "right",
+      "big": true,
+      "styled": true
     },
     "soldado-aim": {
       "file": "soldado-aim.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -355,11 +373,13 @@
           "frames": 2
         }
       },
-      "source": "Soldado-AIM.jpg"
+      "source": "Soldado-AIM.jpg",
+      "big": false,
+      "styled": true
     },
     "mini-ultron": {
       "file": "mini-ultron.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -394,11 +414,13 @@
           "frames": 3
         }
       },
-      "source": "Mini-Ultron.jpg"
+      "source": "Mini-Ultron.jpg",
+      "big": false,
+      "styled": true
     },
     "juggernaut": {
       "file": "juggernaut.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -430,11 +452,13 @@
         }
       },
       "source": "Juggernaut.png",
-      "facing": "right"
+      "facing": "right",
+      "big": true,
+      "styled": true
     },
     "ultron": {
       "file": "ultron.png",
-      "cell": 96,
+      "cell": 72,
       "anims": {
         "walk_right": {
           "row": 0,
@@ -462,11 +486,13 @@
         }
       },
       "source": "Ultron.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": true,
+      "styled": true
     },
     "spider2099": {
       "file": "spider2099.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_up": {
           "row": 0,
@@ -490,7 +516,7 @@
         },
         "attack_right": {
           "row": 5,
-          "frames": 4
+          "frames": 3
         },
         "web": {
           "row": 6,
@@ -506,11 +532,13 @@
         }
       },
       "source": "Spiderman2099-1.png, Spiderman2099-2.png",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "aim-laser": {
       "file": "aim-laser.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -534,11 +562,13 @@
         }
       },
       "source": "AIM.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "kamikaze": {
       "file": "kamikaze.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_right": {
           "row": 0,
@@ -554,11 +584,13 @@
         }
       },
       "source": "Kamikaze.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "thug": {
       "file": "thug.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -574,11 +606,13 @@
         }
       },
       "source": "Ladrones.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "thief": {
       "file": "thief.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -594,11 +628,13 @@
         }
       },
       "source": "Ladrones.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "simbionte": {
       "file": "simbionte.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -618,11 +654,13 @@
         }
       },
       "source": "Simbionte.png",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "ninja": {
       "file": "ninja.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -642,11 +680,13 @@
         }
       },
       "source": "NinjaCibernetico.png",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     },
     "goblin": {
       "file": "goblin.png",
-      "cell": 64,
+      "cell": 48,
       "anims": {
         "walk_down": {
           "row": 0,
@@ -686,7 +726,9 @@
         }
       },
       "source": "goblin2.jpg, goblin1.jpg",
-      "facing": "right"
+      "facing": "right",
+      "big": false,
+      "styled": true
     }
   },
   "items": [

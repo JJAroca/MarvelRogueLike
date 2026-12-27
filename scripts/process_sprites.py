@@ -5,7 +5,7 @@ Procesador y recortador de hojas de sprites.
   python scripts/process_sprites.py            # genera public/sprites_processed/
   python scripts/process_sprites.py --debug    # además, hojas de depuración numeradas
 
-Requisitos: pip install pillow numpy
+Requisitos: pip install pillow numpy scipy
 
 1. Quita el fondo cuadriculado gris/blanco (o usa el alfa que ya trae Hulk.png) → transparencia real.
 2. Genera ghost-rider-normal (llamas naranja/fuego) a partir de Ghost-Rider-Blue.jpg.
@@ -13,6 +13,7 @@ Requisitos: pip install pillow numpy
    de 64x64 (96x96 para Hulk, Hulk-Buster, Magneto y Carnage) con UNA escala por hoja,
    para que no vibre al animarse.
 4. Escribe una hoja por personaje (una fila por animación) + manifest.json.
+5. Aplica el estilo común a todas las hojas (ver unify_style.py): celdas finales de 48 y 72 px.
 Nunca modifica ni borra los originales de sprites/.
 """
 import json
@@ -22,6 +23,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+from unify_style import unify
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'sprites'
@@ -355,10 +358,25 @@ def detect_sprites(rgba):
     return rows
 
 
-def render_cell(rgba, sprite, scale, cell):
-    """Recorta el sprite y lo coloca en una celda con los pies en el centro inferior."""
+def drop_neighbours(crop):
+    """Quita del recorte los trozos de sprites vecinos: piezas sueltas que tocan el borde lateral."""
+    from scipy import ndimage as nd
+    lab, n = nd.label(crop[..., 3] > 0, np.ones((3, 3)))
+    if n < 2:
+        return crop
+    main = np.bincount(lab.ravel())[1:].argmax() + 1
+    edge = (set(np.unique(lab[:, :5])) | set(np.unique(lab[:, -5:]))) - {0, main}
+    crop = crop.copy()
+    crop[np.isin(lab, list(edge))] = 0
+    return crop
+
+
+def render_cell(rgba, sprite, scale, cell, fit=False):
+    """Recorta el sprite y lo coloca en una celda con los pies en el centro inferior.
+    fit: poses muy anchas (carrera lateral): centra el cuerpo entero para no cortar la cabeza."""
     x0, y0, x1, y1 = sprite['box']
-    crop = Image.fromarray(rgba[y0:y1, x0:x1])
+    pix = rgba[y0:y1, x0:x1]
+    crop = Image.fromarray(drop_neighbours(pix) if fit else pix)
     nw, nh = max(1, round((x1 - x0) * scale)), max(1, round((y1 - y0) * scale))
     crop = crop.resize((nw, nh), Image.LANCZOS)
     a = np.array(crop)
@@ -366,6 +384,8 @@ def render_cell(rgba, sprite, scale, cell):
     crop = Image.fromarray(a)
     fx, fy = sprite['feet']
     ox = round(cell / 2 - (fx - x0) * scale)
+    if fit and (ox < 0 or ox + nw > cell) and nw <= cell * 1.15:
+        ox = round((cell - nw) / 2)
     oy = round((cell - 2) - (fy - y0) * scale)
     canvas = Image.new('RGBA', (cell, cell), (0, 0, 0, 0))
     canvas.alpha_composite(crop, dest=(0, 0), source=(0, 0)) if False else canvas.paste(crop, (ox, oy), crop)
@@ -382,6 +402,7 @@ def render_cell(rgba, sprite, scale, cell):
 #   srcs: varias hojas para un mismo personaje.
 #   bg='panel': fondo de paneles grises con rótulos (Ultron, Ladrones).
 #   outputs: una hoja original → varias hojas de salida (Ladrones → matón y ladrón).
+#   fit: centra las poses anchas y quita trozos de sprites vecinos. scales: ajuste por fuente.
 #   facing: hacia dónde mira el dibujo lateral; el cliente lo voltea según el cursor.
 CONFIG = [
     dict(src='Ironman.jpg', name='ironman', cell=64),
@@ -397,7 +418,8 @@ CONFIG = [
     # ── Actualización: jefes aleatorios, enemigos comunes y Spider-Man 2099 ──
     dict(src='Juggernaut.png', name='juggernaut', cell=96, facing='right'),
     dict(src='Ultron.jpg', name='ultron', cell=96, bg='panel', facing='right'),
-    dict(srcs=['Spiderman2099-1.png', 'Spiderman2099-2.png'], name='spider2099', cell=64, facing='right'),
+    dict(srcs=['Spiderman2099-1.png', 'Spiderman2099-2.png'], name='spider2099', cell=64, facing='right',
+         fit=True, scales=[1, 0.93]),
     dict(src='AIM.jpg', name='aim-laser', cell=64, facing='right'),
     dict(src='Kamikaze.jpg', name='kamikaze', cell=64, facing='right'),
     dict(src='Ladrones.jpg', name='ladrones', cell=64, bg='panel', facing='right', outputs=['thug', 'thief']),
@@ -436,7 +458,7 @@ def parse_spec(spec):
     return 0, spec[0], spec[1], len(spec) > 2 and spec[2] == 'flip'
 
 
-def build_sheet(name, anims, sources, cell):
+def build_sheet(name, anims, sources, cell, fit=False):
     out_rows, manifest_anims = [], {}
     for an, spec in anims.items():
         if an.startswith('_'):
@@ -450,7 +472,7 @@ def build_sheet(name, anims, sources, cell):
         for i in idxs:
             if i >= len(rows[ri]):
                 continue
-            cell_img = render_cell(data, rows[ri][i], scale, cell)
+            cell_img = render_cell(data, rows[ri][i], scale, cell, fit)
             if flip:
                 cell_img = cell_img.transpose(Image.FLIP_LEFT_RIGHT)
             frames.append(cell_img)
@@ -495,7 +517,7 @@ def process(c, layout, debug_dir=None):
         rows = detect_sprites(rgba)
         hs = [s['height'] for r in rows for s in r]
         # Escala por hoja original: la altura típica del cuerpo ocupa ~84% de la celda.
-        sources.append((rgba, rows, (c['cell'] * 0.84) / float(np.percentile(hs, 75))))
+        sources.append((rgba, rows, (c['cell'] * 0.84) / float(np.percentile(hs, 75)) * (c.get('scales') or [1] * len(paths))[si]))
         counts.append([len(r) for r in rows])
         heights += hs
         if debug_dir:
@@ -508,7 +530,7 @@ def process(c, layout, debug_dir=None):
         if c.get('fire_variant'):
             variants.append((c['fire_variant'], [(blue_to_fire(d), r, k) for d, r, k in sources]))
         for name, srcs in variants:
-            ma = build_sheet(name, anims, srcs, c['cell'])
+            ma = build_sheet(name, anims, srcs, c['cell'], c.get('fit', False))
             if ma is None:
                 continue
             entry = {'file': f'{name}.png', 'cell': c['cell'], 'anims': ma, 'source': ', '.join(names)}
@@ -724,6 +746,7 @@ def main():
             continue
         for name, entry in res:
             manifest['sprites'][name] = entry
+    unify(OUT, manifest['sprites'])
     manifest['items'] = process_items()
     manifest['fx'] = process_effects()
     manifest['stages'] = process_stages()

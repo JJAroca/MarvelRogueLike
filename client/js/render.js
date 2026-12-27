@@ -431,7 +431,7 @@ export class Renderer {
       }
       // Sprite animado si existe la hoja; si no, figura geométrica de respaldo.
       const skey = ENEMY_SPRITES[type];
-      const ssize = skey && this.S.sprites.has(skey) ? (this.S.sprites.entry(skey).cell === 96 ? Math.max(r * 3.2, 96) : r * 4.4) : 0;
+      const ssize = skey && this.S.sprites.has(skey) ? (this.S.sprites.entry(skey).big ? Math.max(r * 3.2, 96) : r * 4.4) : 0;
       const illusion = f & 65536;
       if (illusion) { ctx.save(); ctx.globalAlpha = 0.35 + 0.25 * Math.sin(this.time * 18 + id); }
       const drawn = ssize && this.drawSprite(skey, id, x, y, face, !!(f & 16384), ssize, { feet: ssize * FEET, hint: f & 32768 ? 'stunned' : hint });
@@ -575,7 +575,7 @@ export class Renderer {
       const pr = p.r || 16;
       const key = heroSpriteKey(p.c, p.fm);
       const sp = this.S.sprites;
-      const size = key && sp.has(key) ? (sp.entry(key).cell === 96 ? 92 : p.fm === 'banner' ? 58 : 64) : 0;
+      const size = key && sp.has(key) ? (sp.entry(key).big ? 92 : p.fm === 'banner' ? 58 : 64) : 0;
       const feet = size ? size * FEET : pr * 0.95;
       if (isMe) { ctx.strokeStyle = 'rgba(58,216,255,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y + feet, pr + 4, 6, 0, 0, TAU); ctx.stroke(); }
       if (p.c === 'ghostrider' && p.ft > 0) { // Moto Infernal activa: aura de fuego
